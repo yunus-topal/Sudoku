@@ -17,7 +17,7 @@ public class SudokuLogic : MonoBehaviour
             {
                 s += item;
             }
-            Debug.Log(s);
+            ////Debug.Log(s);
         }
     }
 
@@ -107,7 +107,7 @@ public class SudokuLogic : MonoBehaviour
 
                 if (possible.Count == 0)
                 {
-                    Debug.Log("error. No possible value for check spots");
+                    ////Debug.Log("error. No possible value for check spots");
                 }
                 else if (possible.Count == 1)
                 {
@@ -138,7 +138,7 @@ public class SudokuLogic : MonoBehaviour
                 
                 if (possible.Count == 0)
                 {
-                    Debug.Log("error. No possible value for check numbers");
+                    //Debug.Log("error. No possible value for check numbers");
                 }
                 else if (possible.Count == 1)
                 {
@@ -165,7 +165,7 @@ public class SudokuLogic : MonoBehaviour
                 
                 if (possible.Count == 0)
                 {
-                    Debug.Log("error. No possible value for check numbers");
+                    //Debug.Log("error. No possible value for check numbers");
                 }
                 else if (possible.Count == 1)
                 {
@@ -197,7 +197,7 @@ public class SudokuLogic : MonoBehaviour
                 
                 if (possible.Count == 0)
                 {
-                    Debug.Log("error. No possible value for check numbers");
+                    //Debug.Log("error. No possible value for check numbers");
                 }
                 else if (possible.Count == 1)
                 {
@@ -300,12 +300,12 @@ public class SudokuLogic : MonoBehaviour
         
         List<List<int>> board_copy = CopyDoubleList(board);
     
-        //Debug.Log("Remove number working");
+        ////Debug.Log("Remove number working");
         //PrintDoubleList(board);
-        //Debug.Log(" ");
+        ////Debug.Log(" ");
         Tuple<int, List<List<int>>> tuple = SolveSudoku(board_copy);
         //PrintDoubleList(board);
-        //Debug.Log("Remove number done.");
+        ////Debug.Log("Remove number done.");
         
         if (tuple.Item1 == 0) board[x][y] = value;
 
@@ -346,7 +346,7 @@ public class SudokuLogic : MonoBehaviour
             locations.RemoveAt(locations.Count - 1);
             placed -= tuple.Item1;
         }
-        //Debug.Log(locations.Count);
+        ////Debug.Log(locations.Count);
 
         return board;
     }
@@ -358,7 +358,7 @@ public class SudokuLogic : MonoBehaviour
         List<List<int>> sudoku = RemoveNumbers(board_copy, number);
         
         //PrintDoubleList(board);
-        //Debug.Log("SAAAAAAAAAAAAAAAAAAAA");
+        ////Debug.Log("SAAAAAAAAAAAAAAAAAAAA");
         //PrintDoubleList(sudoku);
         
         return new Tuple<List<List<int>>, List<List<int>>>(sudoku, board);

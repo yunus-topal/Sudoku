@@ -29,8 +29,8 @@ public class GameManager : MonoBehaviour
     
     private Button highlightButton;
     private bool canBeChanged = true;
-    private Color highlightColor = new Color(0.2f, 1f, 1f, 1f);
-    private Color sameNumColor = new Color(0.75f, 1f, 1f, 1f);
+    public Color highlightColor = new Color(0.2f, 1f, 1f, 1f);
+    public Color sameNumColor = new Color(0.75f, 1f, 1f, 1f);
     private Color noHightlightColor = Color.white;
     
     private SudokuLogic _sudokuLogic;
@@ -315,14 +315,14 @@ public class GameManager : MonoBehaviour
 
     private void CheckGameState()
     {
-        Debug.Log("board is filled. Checking results...");
+        //Debug.Log("board is filled. Checking results...");
         for (int i = 0; i < 9; i++)
         {
             for (int j = 0; j < 9; j++)
             {
                 if (boxes[i][j].transform.GetChild(0).GetComponent<TextMeshProUGUI>().text != board[i][j].ToString())
                 {
-                    Debug.Log("user did not filled the board correctly.");
+                    //Debug.Log("user did not filled the board correctly.");
                     return;
                 }
             }
@@ -380,7 +380,7 @@ public class GameManager : MonoBehaviour
 
     private void EndGame()
     {
-        Debug.Log("Congratulations. Game is over");
+        //Debug.Log("Congratulations. Game is over");
         PlayerPrefs.DeleteKey("sudoku");
         PlayerPrefs.DeleteKey("board");
         PlayerPrefs.DeleteKey("flags");
@@ -489,8 +489,8 @@ public class GameManager : MonoBehaviour
         {
             TextMeshProUGUI t =  o.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
             o.GetComponent<Button>().interactable = indexCounts[t.text[0] - 48] != 9;
-            Debug.Log("text value: " + t.text);
-            Debug.Log(indexCounts[t.text[0] - 48]);
+            //Debug.Log("text value: " + t.text);
+            //Debug.Log(indexCounts[t.text[0] - 48]);
         }
     }
 }
